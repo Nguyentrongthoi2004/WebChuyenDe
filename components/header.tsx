@@ -33,10 +33,10 @@ export function Header({ sidebarCollapsed }: HeaderProps) {
       {/* Center/Right Actions */}
       <div className="flex items-center gap-2 ml-auto">
         {/* New Quote Button */}
-        <Link href="/quote/new">
+        <Link href="/quote">
           <Button className="hidden sm:flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md">
             <Plus className="w-4 h-4" />
-            <span className="hidden md:inline">New Quote</span>
+            <span className="hidden md:inline">Tạo Báo Giá</span>
           </Button>
         </Link>
 

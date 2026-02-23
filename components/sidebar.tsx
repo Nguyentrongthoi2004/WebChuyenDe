@@ -2,15 +2,14 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import {
-  LayoutDashboard,
-  ShoppingCart,
-  FileText,
+  Home,
+  FilePlus,
+  ListOrdered,
   Package,
-  Users,
-  Settings,
   ChevronLeft,
   ChevronRight,
   Menu,
@@ -22,6 +21,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ onCollapse }: SidebarProps) {
+  const pathname = usePathname()
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
 
@@ -37,32 +37,35 @@ export function Sidebar({ onCollapse }: SidebarProps) {
 
   const navItems = [
     {
-      icon: LayoutDashboard,
+      icon: Home,
       label: 'Dashboard',
-      href: '/dashboard',
-      active: true,
+      href: '/',
     },
-    { icon: ShoppingCart, label: 'Orders', href: '/orders', active: false },
     {
-      icon: FileText,
-      label: 'Create Quote',
-      href: '/quote/new',
-      active: false,
-      highlight: true,
+      icon: FilePlus,
+      label: 'Tạo Báo Giá',
+      href: '/quote',
     },
-    { icon: Package, label: 'Inventory', href: '/inventory', active: false },
-    { icon: Users, label: 'Customers', href: '/customers', active: false },
-    { icon: Settings, label: 'Settings', href: '/settings', active: false },
+    {
+      icon: ListOrdered,
+      label: 'Quản Lý Đơn',
+      href: '/orders',
+    },
+    {
+      icon: Package,
+      label: 'Kho Vật Tư',
+      href: '/inventory',
+    },
   ]
 
   const SidebarContent = () => (
     <>
       {/* Sidebar Header */}
-      <div className="flex items-center justify-between px-4 py-6 border-b border-sidebar-border">
+      <div className="flex items-center justify-between px-4 py-6 border-b border-sidebar-border h-16">
         {!isCollapsed && (
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-sidebar-primary rounded-lg flex items-center justify-center">
-              <span className="text-sidebar-primary-foreground font-bold text-sm">
+            <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-sm">
                 ERP
               </span>
             </div>
@@ -92,8 +95,7 @@ export function Sidebar({ onCollapse }: SidebarProps) {
       <nav className="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
         {navItems.map((item) => {
           const Icon = item.icon
-          const isActive = item.active
-          const isHighlighted = item.highlight
+          const isActive = pathname === item.href
 
           return (
             <Link key={item.href} href={item.href}>
@@ -101,10 +103,8 @@ export function Sidebar({ onCollapse }: SidebarProps) {
                 className={cn(
                   'w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors duration-200',
                   isActive
-                    ? 'bg-sidebar-primary text-sidebar-primary-foreground'
-                    : isHighlighted
-                      ? 'text-sidebar-primary hover:bg-sidebar-accent'
-                      : 'text-sidebar-foreground hover:bg-sidebar-accent',
+                    ? 'bg-slate-900 text-white'
+                    : 'text-sidebar-foreground hover:bg-gray-100',
                   isCollapsed && 'justify-center'
                 )}
               >
@@ -130,7 +130,7 @@ export function Sidebar({ onCollapse }: SidebarProps) {
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          'hidden lg:flex flex-col h-screen bg-sidebar border-r border-sidebar-border transition-all duration-300 ease-in-out',
+          'hidden lg:flex flex-col h-screen bg-white border-r border-sidebar-border transition-all duration-300 ease-in-out',
           isCollapsed ? 'w-20' : 'w-64'
         )}
       >
@@ -138,17 +138,17 @@ export function Sidebar({ onCollapse }: SidebarProps) {
       </aside>
 
       {/* Mobile Header Button */}
-      <div className="lg:hidden fixed top-0 left-0 z-40">
+      <div className="lg:hidden fixed top-0 left-0 z-40 p-4">
         <Button
           variant="ghost"
           size="sm"
           onClick={() => setIsMobileOpen(!isMobileOpen)}
-          className="rounded-none border-r border-b border-sidebar-border text-sidebar-foreground hover:bg-sidebar-accent"
+          className="text-sidebar-foreground hover:bg-sidebar-accent"
         >
           {isMobileOpen ? (
-            <X className="w-5 h-5" />
+            <X className="w-6 h-6" />
           ) : (
-            <Menu className="w-5 h-5" />
+            <Menu className="w-6 h-6" />
           )}
         </Button>
       </div>
@@ -160,11 +160,11 @@ export function Sidebar({ onCollapse }: SidebarProps) {
             className="absolute inset-0 bg-black/50"
             onClick={handleMobileClose}
           />
-          <aside className="absolute left-0 top-0 h-screen w-64 bg-sidebar border-r border-sidebar-border shadow-lg flex flex-col">
-            <div className="flex items-center justify-between px-4 py-6 border-b border-sidebar-border">
+          <aside className="absolute left-0 top-0 h-screen w-64 bg-white border-r border-sidebar-border shadow-lg flex flex-col z-50">
+            <div className="flex items-center justify-between px-4 py-6 border-b border-sidebar-border h-16">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-sidebar-primary rounded-lg flex items-center justify-center">
-                  <span className="text-sidebar-primary-foreground font-bold text-sm">
+                <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">
                     ERP
                   </span>
                 </div>
@@ -175,12 +175,14 @@ export function Sidebar({ onCollapse }: SidebarProps) {
                   <p className="text-muted-foreground text-xs">System</p>
                 </div>
               </div>
+              <Button variant="ghost" size="icon" onClick={handleMobileClose}>
+                <X className="w-5 h-5" />
+              </Button>
             </div>
             <nav className="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
               {navItems.map((item) => {
                 const Icon = item.icon
-                const isActive = item.active
-                const isHighlighted = item.highlight
+                const isActive = pathname === item.href
 
                 return (
                   <Link
@@ -192,10 +194,8 @@ export function Sidebar({ onCollapse }: SidebarProps) {
                       className={cn(
                         'w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors duration-200',
                         isActive
-                          ? 'bg-sidebar-primary text-sidebar-primary-foreground'
-                          : isHighlighted
-                            ? 'text-sidebar-primary hover:bg-sidebar-accent'
-                            : 'text-sidebar-foreground hover:bg-sidebar-accent'
+                          ? 'bg-slate-900 text-white'
+                          : 'text-sidebar-foreground hover:bg-gray-100'
                       )}
                     >
                       <Icon className="w-5 h-5 flex-shrink-0" />

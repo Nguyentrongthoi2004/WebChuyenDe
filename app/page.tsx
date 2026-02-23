@@ -1,137 +1,182 @@
-'use client'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { Badge } from "@/components/ui/badge"
+import {
+  DollarSign,
+  Clock,
+  AlertTriangle,
+  CheckCircle,
+  Package
+} from "lucide-react"
 
-import { Layout } from '@/components/layout'
-import { Card } from '@/components/ui/card'
-import { OrdersChart } from '@/components/charts/orders-chart'
-import { InventoryChart } from '@/components/charts/inventory-chart'
-import { TrendingUp, Package, ShoppingCart, Users } from 'lucide-react'
+export default function DashboardPage() {
+  // Dummy Data for Recent Orders
+  const recentOrders = [
+    {
+      id: "ORD-001",
+      customer: "Nguyen Van A",
+      status: "Pending",
+      date: "2024-05-20",
+      amount: "15,000,000 VND",
+    },
+    {
+      id: "ORD-002",
+      customer: "Tran Thi B",
+      status: "Processing",
+      date: "2024-05-19",
+      amount: "8,500,000 VND",
+    },
+    {
+      id: "ORD-003",
+      customer: "Le Van C",
+      status: "Done",
+      date: "2024-05-18",
+      amount: "22,000,000 VND",
+    },
+    {
+      id: "ORD-004",
+      customer: "Pham Thi D",
+      status: "Processing",
+      date: "2024-05-18",
+      amount: "5,000,000 VND",
+    },
+    {
+      id: "ORD-005",
+      customer: "Hoang Van E",
+      status: "Done",
+      date: "2024-05-17",
+      amount: "12,000,000 VND",
+    },
+  ]
 
-export default function Dashboard() {
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case "Pending":
+        return <Badge variant="outline" className="text-yellow-600 border-yellow-600 bg-yellow-50">Pending</Badge>
+      case "Processing":
+        return <Badge variant="outline" className="text-blue-600 border-blue-600 bg-blue-50">Processing</Badge>
+      case "Done":
+        return <Badge variant="outline" className="text-green-600 border-green-600 bg-green-50">Done</Badge>
+      default:
+        return <Badge variant="outline">Unknown</Badge>
+    }
+  }
+
   return (
-    <Layout>
-      <div className="p-6 lg:p-8 max-w-7xl mx-auto">
-        {/* Header Section */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-semibold text-foreground mb-2">
-            Dashboard
-          </h1>
-          <p className="text-muted-foreground">
-            Welcome back. Here's your manufacturing overview.
-          </p>
-        </div>
+    <div className="flex-1 space-y-4 p-8 pt-6">
+      <div className="flex items-center justify-between space-y-2">
+        <h2 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h2>
+      </div>
 
-        {/* KPI Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <Card className="p-6 bg-white border border-border">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground mb-1">
-                  Active Orders
-                </p>
-                <p className="text-2xl font-semibold text-foreground">
-                  1,248
-                </p>
-                <p className="text-xs text-green-600 mt-2 flex items-center gap-1">
-                  <TrendingUp className="w-3 h-3" />
-                  +12% from last month
-                </p>
-              </div>
-              <ShoppingCart className="w-10 h-10 text-primary/20" />
-            </div>
-          </Card>
+      {/* KPI Cards */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card className="bg-white border-slate-200 shadow-sm">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium text-slate-500">
+              Tổng doanh thu tháng
+            </CardTitle>
+            <DollarSign className="h-4 w-4 text-slate-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-slate-900">452,300,000 VND</div>
+            <p className="text-xs text-slate-500">
+              +20.1% so với tháng trước
+            </p>
+          </CardContent>
+        </Card>
 
-          <Card className="p-6 bg-white border border-border">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground mb-1">
-                  Pending Quotes
-                </p>
-                <p className="text-2xl font-semibold text-foreground">
-                  342
-                </p>
-                <p className="text-xs text-amber-600 mt-2 flex items-center gap-1">
-                  <TrendingUp className="w-3 h-3" />
-                  +5% this week
-                </p>
-              </div>
-              <Package className="w-10 h-10 text-primary/20" />
-            </div>
-          </Card>
+        <Card className="bg-white border-slate-200 shadow-sm">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium text-slate-500">
+              Số đơn đang chờ
+            </CardTitle>
+            <Clock className="h-4 w-4 text-yellow-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-slate-900">23</div>
+            <p className="text-xs text-slate-500">
+              +4 đơn mới hôm nay
+            </p>
+          </CardContent>
+        </Card>
 
-          <Card className="p-6 bg-white border border-border">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground mb-1">
-                  Inventory Units
-                </p>
-                <p className="text-2xl font-semibold text-foreground">
-                  8,492
-                </p>
-                <p className="text-xs text-blue-600 mt-2">
-                  Across 24 locations
-                </p>
-              </div>
-              <Package className="w-10 h-10 text-primary/20" />
-            </div>
-          </Card>
+        <Card className="bg-white border-slate-200 shadow-sm">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium text-slate-500">
+              Vật tư sắp hết
+            </CardTitle>
+            <AlertTriangle className="h-4 w-4 text-red-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-slate-900">12</div>
+            <p className="text-xs text-slate-500">
+              Cần nhập kho ngay
+            </p>
+          </CardContent>
+        </Card>
 
-          <Card className="p-6 bg-white border border-border">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground mb-1">
-                  Active Customers
-                </p>
-                <p className="text-2xl font-semibold text-foreground">
-                  486
-                </p>
-                <p className="text-xs text-green-600 mt-2 flex items-center gap-1">
-                  <TrendingUp className="w-3 h-3" />
-                  +8 new customers
-                </p>
-              </div>
-              <Users className="w-10 h-10 text-primary/20" />
-            </div>
-          </Card>
-        </div>
-
-        {/* Charts Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          <OrdersChart />
-          <InventoryChart />
-        </div>
-
-        {/* Recent Activity */}
-        <Card className="p-6 bg-white border border-border">
-          <h2 className="text-lg font-semibold text-foreground mb-4">
-            Recent Activity
-          </h2>
-          <div className="space-y-3">
-            {[
-              {
-                action: 'Order #PO-2024-001 confirmed',
-                time: '2 hours ago',
-              },
-              {
-                action: 'Quote QT-2024-156 sent to Customer ABC',
-                time: '4 hours ago',
-              },
-              {
-                action: 'Inventory replenishment completed',
-                time: '1 day ago',
-              },
-              {
-                action: 'Customer XYZ registered',
-                time: '2 days ago',
-              },
-            ].map((item, idx) => (
-              <div key={idx} className="flex items-center justify-between py-3 border-b border-border last:border-b-0">
-                <p className="text-sm text-foreground">{item.action}</p>
-                <p className="text-xs text-muted-foreground">{item.time}</p>
-              </div>
-            ))}
-          </div>
+        <Card className="bg-white border-slate-200 shadow-sm">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium text-slate-500">
+              Đơn hoàn thành
+            </CardTitle>
+            <CheckCircle className="h-4 w-4 text-green-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-slate-900">573</div>
+            <p className="text-xs text-slate-500">
+              +12 đơn tuần này
+            </p>
+          </CardContent>
         </Card>
       </div>
-    </Layout>
+
+      {/* Recent Orders Table */}
+      <div className="grid gap-4 md:grid-cols-1">
+        <Card className="bg-white border-slate-200 shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-slate-900">Recent Orders</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-[100px]">Order ID</TableHead>
+                  <TableHead>Customer</TableHead>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead className="text-right">Status</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {recentOrders.map((order) => (
+                  <TableRow key={order.id}>
+                    <TableCell className="font-medium">{order.id}</TableCell>
+                    <TableCell>{order.customer}</TableCell>
+                    <TableCell>{order.date}</TableCell>
+                    <TableCell>{order.amount}</TableCell>
+                    <TableCell className="text-right">
+                      {getStatusBadge(order.status)}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
   )
 }
